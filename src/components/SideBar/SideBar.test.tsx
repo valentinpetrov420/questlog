@@ -293,7 +293,7 @@ describe("SideBar", () => {
                 </MemoryRouter>
             );
 
-            await user.keyboard('{Alt>}n{/Alt}');
+            await user.keyboard("{Alt>}n{/Alt}");
 
             expect(handleCreateNode).toHaveBeenCalledWith("New Page", false);
 
@@ -303,6 +303,26 @@ describe("SideBar", () => {
 
             expect(navigate.mock.calls[0][0]).toBe("/list-1");
             expect(navigate.mock.calls[0][1]).toEqual({ state: { newParentId: "list-1" } });
+        });
+        it("new page keybind shows the error and does not redirect on failure", async () => {
+            const user = userEvent.setup();
+            handleCreateNode.mockResolvedValue({ error: { message: "Failed" } });
+            render(
+                <MemoryRouter>
+                    <SideBar
+                        user={{ uid: "user-1", displayName: "Test User", photoURL: "" } as any}
+                        logoutUser={logoutUser}
+                        loginWithGoogle={loginWithGoogle}
+                        setMenuOpen={setMenuOpen}
+                        menuOpen={true}
+                    />
+                </MemoryRouter>
+            );
+
+            await user.keyboard("{Alt>}n{/Alt}");
+
+            expect(await screen.findByText("Failed")).toBeInTheDocument();
+            expect(navigate).not.toHaveBeenCalled();
         });
 
         it("sorts by newest correctly and doesn't render archived", async () => {
