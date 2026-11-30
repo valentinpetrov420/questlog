@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { render, screen, cleanup, waitFor, within } from "@testing-library/react";
+import { render, screen, cleanup, waitFor, within, fireEvent } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import userEvent from "@testing-library/user-event";
 
@@ -351,6 +351,24 @@ describe("SideBar", () => {
 
             expect(navigate.mock.calls[0][0]).toBe("/list-1");
             expect(navigate.mock.calls[0][1]).toEqual({ state: { newParentId: "list-1" } });
+        });
+        it('ignores auto-repeated keydown events', () => {
+            vi.mocked(handleCreateNode).mockResolvedValue({ id: "list-1" });
+
+            render(
+                <MemoryRouter>
+                    <SideBar
+                        user={{ uid: "user-1", displayName: "Test User", photoURL: "" } as any}
+                        logoutUser={logoutUser}
+                        loginWithGoogle={loginWithGoogle}
+                        setMenuOpen={setMenuOpen}
+                        menuOpen={true}
+                    />
+                </MemoryRouter>
+            );
+
+            fireEvent.keyDown(window, { code: 'KeyN', altKey: true, repeat: true });
+            expect(handleCreateNode).not.toHaveBeenCalled();
         });
 
         it("sorts by newest correctly and doesn't render archived", async () => {
