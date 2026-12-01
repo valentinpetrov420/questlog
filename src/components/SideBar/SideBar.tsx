@@ -148,7 +148,7 @@ export default function SideBar(props: SideBarProps) {
             return;
         }
         lastNewPageAt.current = now;
-        
+
         if (newPagePending) {
             return;
         }
@@ -232,25 +232,48 @@ export default function SideBar(props: SideBarProps) {
         navigate("/login");
     }
 
+    //editing the keydown listeners needs a hard page refresh, ctrl+s in VSCode doesn't apply the changes
     useEffect(() => {
         //if it logs more than once or if it spams logs on searchbox input, 
         //handleCreateNode in context needs to be a useCallback too
-        console.log('listener attached');
+        console.log("ALT+N listener attached");
 
         const onKeyDown = (e: KeyboardEvent) => {
             if (e.repeat) {
                 return;
             }
-            if (e.altKey && e.code === 'KeyN') {
+            if (e.altKey && e.code === "KeyN") {
                 e.preventDefault();
                 handleNewPage();
             }
         };
 
-        window.addEventListener('keydown', onKeyDown);
-        return () => window.removeEventListener('keydown', onKeyDown);
+        window.addEventListener("keydown", onKeyDown);
+        return () => window.removeEventListener("keydown", onKeyDown);
     }, [handleNewPage]);
 
+    useEffect(() => {
+        console.log("ALT+K listener attached");
+
+        const onKeyDown = (e: KeyboardEvent) => {
+            if (e.repeat) {
+                return;
+            }
+            if (!(e.ctrlKey || e.metaKey) || e.altKey || e.shiftKey) {
+                return;
+            }
+            if (e.code !== "KeyK") {
+                return;
+            }
+
+            e.preventDefault();
+            inputRef.current?.focus();
+            inputRef.current?.select();
+        };
+
+        window.addEventListener("keydown", onKeyDown);
+        return () => window.removeEventListener("keydown", onKeyDown);
+    }, []);
 
     return <div className={`sidebar-wrapper ${props.menuOpen ? "open" : ""}`}>
         <PatchNotesModal
@@ -271,6 +294,7 @@ export default function SideBar(props: SideBarProps) {
                 <div className="sidebar-lists-options">
                     <div className="sidebar-search-wrapper">
                         <input type="text"
+                            aria-keyshortcuts="Control+K Meta+K"
                             value={searchValue}
                             ref={inputRef}
                             onKeyDown={(event) => {
@@ -301,6 +325,7 @@ export default function SideBar(props: SideBarProps) {
                     </select>
                     {newPageStatus && <StatusMessage text={error}></StatusMessage>}
                     <button className="wrapped-nav-button sidebar-new-page"
+                        aria-keyshortcuts="Alt+N"
                         disabled={newPagePending}
                         onClick={handleNewPage}>+ New Page</button>
 
