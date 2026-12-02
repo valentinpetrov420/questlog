@@ -222,6 +222,25 @@ describe("SideBar", () => {
             expect(screen.queryByRole("button", { name: "✕" })).not.toBeInTheDocument();
             expect(screen.getByPlaceholderText("Search lists...")).toHaveValue("");
         });
+        it("focus search keybind combination focuses the search input field", async () => {
+            const user = userEvent.setup();
+
+            render(
+                <MemoryRouter>
+                    <SideBar
+                        user={{ uid: "user-1", displayName: "Test User", photoURL: "" } as any}
+                        logoutUser={logoutUser}
+                        loginWithGoogle={loginWithGoogle}
+                        setMenuOpen={setMenuOpen}
+                        menuOpen={true}
+                    />
+                </MemoryRouter>
+            );
+
+            await user.keyboard("{Control>}k{/Control}");
+
+            expect(screen.getByRole("textbox")).toHaveFocus();
+        });
 
         it("new page click redirects to calls context and redirects to NodePage", async () => {
             const user = userEvent.setup();
