@@ -237,7 +237,7 @@ describe("SideBar", () => {
                 </MemoryRouter>
             );
 
-            await user.keyboard("{Control>}k{/Control}");
+            await user.keyboard("{Alt>}k{/Alt}");
 
             expect(screen.getByRole("textbox")).toHaveFocus();
         });
