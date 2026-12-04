@@ -63,7 +63,7 @@ React - TypeScript - Vite - React Router - Firebase (Auth + Firestore) - Vitest 
 ## Keybinds
 
 - ALT+N to create new page/list.
-- CTRL+K to focus the sidebar's search input field.
+- ALT+K to focus the sidebar's search input field.
 
 ## Automated testing with Vitest
 
