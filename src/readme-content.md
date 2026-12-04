@@ -60,6 +60,11 @@ React - TypeScript - Vite - React Router - Firebase (Auth + Firestore) - Vitest 
     - tests (including Firestore emulator).
     - eslint (including jsx-a11y).
 
+## Keybinds
+
+- ALT+N to create new page/list.
+- CTRL+K to focus the sidebar's search input field.
+
 ## Automated testing with Vitest
 
 - Component tests for ProgressBar, PopOver, CreateListForm, List, List Item, SideBar and /:id Page (covering permissions per auth mode, drag-and-drop reorder, breadcrumbs, skeleton and 404 states).

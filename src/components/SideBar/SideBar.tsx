@@ -1,7 +1,6 @@
 import { useNavigate, Link, useParams } from "react-router-dom";
 import { useState, useEffect, useRef, SetStateAction, useCallback } from "react";
 
-
 import './SideBar.css';
 import { useNodes } from "../../contexts/NodesContext";
 import { useTheme } from "../../contexts/ThemeContext";
@@ -11,7 +10,9 @@ import PopOver from "../PopOver/PopOver";
 import GoogleSignInButton from "../GoogleSignInButton/GoogleSignInButton";
 import StatusMessage from "../StatusMessage/StatusMessage";
 import { useAuth, type AppUser } from "../../contexts/AuthContext";
+
 import { keyCooldown } from "../../constants/app";
+import { useHotkey } from "../../hooks/useHotkey";
 
 type SideBarProps = {
     user: AppUser | null;
@@ -252,28 +253,13 @@ export default function SideBar(props: SideBarProps) {
         return () => window.removeEventListener("keydown", onKeyDown);
     }, [handleNewPage]);
 
-    useEffect(() => {
-        console.log("ALT+K listener attached");
-
-        const onKeyDown = (e: KeyboardEvent) => {
-            if (e.repeat) {
-                return;
-            }
-            if (!(e.ctrlKey || e.metaKey) || e.altKey || e.shiftKey) {
-                return;
-            }
-            if (e.code !== "KeyK") {
-                return;
-            }
-
-            e.preventDefault();
+    useHotkey(
+        (e) => e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey && e.code === "KeyK",
+        () => {
             inputRef.current?.focus();
             inputRef.current?.select();
-        };
-
-        window.addEventListener("keydown", onKeyDown);
-        return () => window.removeEventListener("keydown", onKeyDown);
-    }, []);
+        }
+    );
 
     return <div className={`sidebar-wrapper ${props.menuOpen ? "open" : ""}`}>
         <PatchNotesModal
