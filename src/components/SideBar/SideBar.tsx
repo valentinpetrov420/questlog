@@ -259,7 +259,7 @@ export default function SideBar(props: SideBarProps) {
                 <div className="sidebar-lists-options">
                     <div className="sidebar-search-wrapper">
                         <input type="text"
-                            aria-keyshortcuts="Control+K Meta+K"
+                            aria-keyshortcuts="Alt+K"
                             value={searchValue}
                             ref={inputRef}
                             onKeyDown={(event) => {

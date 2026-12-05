@@ -12,7 +12,7 @@ export function useHotkey(
     const matchRef = useRef(match);
     const handlerRef = useRef(handler);
 
-    const lastNewPageAt = useRef(0);
+    const lastRun = useRef(0);
 
     useEffect(() => {
         matchRef.current = match;
@@ -28,17 +28,16 @@ export function useHotkey(
                 return;
             }
 
-            if (!cooldown) {
-                return;
-            }
-
-            const now = Date.now();
-            if (now - lastNewPageAt.current < keyCooldown) {
-                return;
-            }
-            lastNewPageAt.current = now;
-
             e.preventDefault();
+
+            if (cooldown) {
+                const now = Date.now();
+                if (now - lastRun.current < keyCooldown) {
+                    return;
+                }
+                lastRun.current = now;
+            }
+            
             handlerRef.current();
         };
 
