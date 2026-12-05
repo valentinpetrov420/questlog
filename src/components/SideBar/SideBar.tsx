@@ -11,7 +11,6 @@ import GoogleSignInButton from "../GoogleSignInButton/GoogleSignInButton";
 import StatusMessage from "../StatusMessage/StatusMessage";
 import { useAuth, type AppUser } from "../../contexts/AuthContext";
 
-import { keyCooldown } from "../../constants/app";
 import { useHotkey } from "../../hooks/useHotkey";
 
 type SideBarProps = {
@@ -142,14 +141,7 @@ export default function SideBar(props: SideBarProps) {
     }
 
     const { setMenuOpen } = props;
-    const lastNewPageAt = useRef(0);
     const handleNewPage = useCallback(async () => {
-        const now = Date.now();
-        if (now - lastNewPageAt.current < keyCooldown) {
-            return;
-        }
-        lastNewPageAt.current = now;
-
         if (newPagePending) {
             return;
         }
@@ -234,24 +226,11 @@ export default function SideBar(props: SideBarProps) {
     }
 
     //editing the keydown listeners needs a hard page refresh, ctrl+s in VSCode doesn't apply the changes
-    useEffect(() => {
-        //if it logs more than once or if it spams logs on searchbox input, 
-        //handleCreateNode in context needs to be a useCallback too
-        console.log("ALT+N listener attached");
-
-        const onKeyDown = (e: KeyboardEvent) => {
-            if (e.repeat) {
-                return;
-            }
-            if (e.altKey && e.code === "KeyN") {
-                e.preventDefault();
-                handleNewPage();
-            }
-        };
-
-        window.addEventListener("keydown", onKeyDown);
-        return () => window.removeEventListener("keydown", onKeyDown);
-    }, [handleNewPage]);
+    useHotkey(
+        (e) => e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey && e.code === "KeyN",
+        handleNewPage,
+        { cooldown: true }
+    );
 
     useHotkey(
         (e) => e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey && e.code === "KeyK",
