@@ -30,6 +30,7 @@ type PatchNote = {
 export default function SideBar(props: SideBarProps) {
     const [patchnotes, setPatchnotes] = useState<PatchNote[]>([]);
     const [patchnotesOpen, setPatchnotesOpen] = useState(false);
+    const [paletteOpen, setPaletteOpen] = useState(false);
 
     const [prevMenuOpen, setPrevMenuOpen] = useState(props.menuOpen);
 
@@ -240,12 +241,18 @@ export default function SideBar(props: SideBarProps) {
         }
     );
 
+    useHotkey(
+        (e) => (e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.code === "KeyK",
+        () => setPaletteOpen(prev => !prev)
+    );
+
     return <div className={`sidebar-wrapper ${props.menuOpen ? "open" : ""}`}>
         <PatchNotesModal
             open={patchnotesOpen}
             onClose={closePatchnotes}
             patchnotes={patchnotes}
         />
+        {paletteOpen && <div role="dialog" aria-modal="true">Command palette</div>}
         <div className="sidebar-options">
         </div>
         <div className="sidebar-navigation">
