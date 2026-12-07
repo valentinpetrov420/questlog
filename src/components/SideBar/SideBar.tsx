@@ -252,7 +252,13 @@ export default function SideBar(props: SideBarProps) {
             onClose={closePatchnotes}
             patchnotes={patchnotes}
         />
-        {paletteOpen && <div role="dialog" aria-modal="true">Command palette</div>}
+        {paletteOpen && <div role="dialog" aria-modal="true" className="command-palette">
+            <ul>
+                <li>(ALT+N) - New Page</li>
+                <li>(ALT+K) - Search input focus</li>
+                <li>(CTRL+K) - Toggle Command Palette</li>
+            </ul>
+        </div>}
         <div className="sidebar-options">
         </div>
         <div className="sidebar-navigation">
