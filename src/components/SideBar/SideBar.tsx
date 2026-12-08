@@ -122,6 +122,10 @@ export default function SideBar(props: SideBarProps) {
         props.setMenuOpen(prev => !prev);
     }
 
+    function handleTogglePalette(){
+        setPaletteOpen(prev => !prev);
+    }
+
     function handleGoAbout() {
         navigate("/about");
         props.setMenuOpen(prev => !prev);
@@ -264,6 +268,7 @@ export default function SideBar(props: SideBarProps) {
         <div className="sidebar-navigation">
             <button className="wrapped-nav-button" onClick={handleGoHome}>Dashboard</button>
             <button className="wrapped-nav-button" onClick={handleGoAbout}>About</button>
+            <button className="wrapped-nav-button" onClick={handleTogglePalette}>Command Palette (CTRL+K)</button>
             <button className="wrapped-nav-button" onClick={togglePatchnotes}>Patch Notes</button>
             <button className="wrapped-nav-button" onClick={toggleDarkMode}>🌘 Dark Mode</button>
         </div>
