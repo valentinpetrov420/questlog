@@ -170,6 +170,27 @@ describe("SideBar", () => {
             expect(screen.getByRole("button", { name: "Logout" })).toBeInTheDocument();
         });
 
+        it("palette keybind combination opens and closes the palette", async () => {
+            const user = userEvent.setup();
+            render(
+                <MemoryRouter>
+                    <SideBar
+                        user={{ uid: "user-1", displayName: "Test User", photoURL: "" } as any}
+                        logoutUser={logoutUser}
+                        loginWithGoogle={loginWithGoogle}
+                        setMenuOpen={setMenuOpen}
+                        menuOpen={true}
+                    />
+                </MemoryRouter>
+            );
+
+            await user.keyboard("{Control>}k{/Control}");
+            expect(screen.getByRole("dialog", {name: "Command palette"})).toBeInTheDocument();
+
+            await user.keyboard("{Control>}k{/Control}");
+            expect(screen.queryByRole("dialog", {name: "Command palette"})).not.toBeInTheDocument();
+        });
+
         it("escape key clears the search input", async () => {
             const user = userEvent.setup();
             render(

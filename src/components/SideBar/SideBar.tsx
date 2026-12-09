@@ -256,7 +256,7 @@ export default function SideBar(props: SideBarProps) {
             onClose={closePatchnotes}
             patchnotes={patchnotes}
         />
-        {paletteOpen && <div role="dialog" aria-modal="true" className="command-palette">
+        {paletteOpen && <div role="dialog" aria-label="Command palette" aria-modal="true" className="command-palette">
             <ul>
                 <li>(ALT+N) - New Page</li>
                 <li>(ALT+K) - Search input focus</li>
