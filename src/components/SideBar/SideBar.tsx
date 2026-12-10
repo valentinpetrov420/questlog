@@ -122,7 +122,7 @@ export default function SideBar(props: SideBarProps) {
         props.setMenuOpen(prev => !prev);
     }
 
-    function handleTogglePalette(){
+    function handleTogglePalette() {
         setPaletteOpen(prev => !prev);
     }
 
@@ -248,6 +248,11 @@ export default function SideBar(props: SideBarProps) {
     useHotkey(
         (e) => (e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.code === "KeyK",
         () => setPaletteOpen(prev => !prev)
+    );
+
+    useHotkey(
+        (e) => e.code === "Escape",
+        () => setPaletteOpen(false)
     );
 
     return <div className={`sidebar-wrapper ${props.menuOpen ? "open" : ""}`}>

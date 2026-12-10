@@ -26,6 +26,7 @@ React - TypeScript - Vite - React Router - Firebase (Auth + Firestore) - Vitest 
 - Flat node collection with parentId relationships, hydrated client-side.
 - Search and filtering.
 - Sidebar navigation.
+- Keyboard shortcuts palette.
 - Network error handling for node creation, edits, deletion, task reset and page promotion.
 - Shareable public node URLs, visibility toggle per node.
 - Multiple node types beyond todo (heading, separator, others in the future).
@@ -64,6 +65,7 @@ React - TypeScript - Vite - React Router - Firebase (Auth + Firestore) - Vitest 
 
 - ALT+N to create new page/list.
 - ALT+K to focus the sidebar's search input field.
+- CTRL+K to toggle command palette.
 
 ## Automated testing with Vitest
 
