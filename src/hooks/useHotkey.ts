@@ -3,7 +3,6 @@ import { keyCooldown } from "../constants/app";
 
 type Options = { cooldown?: boolean };
 
-//todo: missing cooldown import, but i also dont want a cooldown of search focus
 export function useHotkey(
     match: (e: KeyboardEvent) => boolean,
     handler: () => void,
