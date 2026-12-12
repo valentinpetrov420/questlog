@@ -251,7 +251,7 @@ export default function SideBar(props: SideBarProps) {
     );
 
     useHotkey(
-        (e) => e.code === "Escape",
+        (e) => paletteOpen && e.code === "Escape",
         () => setPaletteOpen(false)
     );
 

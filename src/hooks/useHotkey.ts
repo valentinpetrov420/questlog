@@ -20,14 +20,16 @@ export function useHotkey(
 
     useEffect(() => {
         const onKeyDown = (e: KeyboardEvent) => {
-            if (e.repeat) {
-                return;
-            }
+        
             if (!matchRef.current(e)) {
                 return;
             }
 
             e.preventDefault();
+
+            if (e.repeat) {
+                return;
+            }
 
             if (cooldown) {
                 const now = Date.now();
