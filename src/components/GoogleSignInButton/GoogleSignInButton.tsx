@@ -1,8 +1,13 @@
 import './GoogleSignInButton.css';
 import { useNavigate } from 'react-router-dom';
 
+import { Node } from '../../types/Node.js';
+
 import { useAuth } from '../../contexts/AuthContext.js';
 import { useTheme } from '../../contexts/ThemeContext.js';
+
+import firestoreService from '../../api/services/firestoreService.js';
+
 
 export default function GoogleSignInButton() {
     const navigate = useNavigate();
@@ -13,7 +18,13 @@ export default function GoogleSignInButton() {
 
     async function handleLoginClick() {
         await loginWithGoogle();
-		localStorage.removeItem("guest-mode");
+        const guestNodes = localStorage.getItem("guestNodes");
+
+        if (guestNodes) {
+            const nodes = JSON.parse(guestNodes) as Node[];
+            firestoreService.nodes.guestToAccountMigrate(nodes);
+        }
+        localStorage.removeItem("guest-mode");
         navigate("/");
     }
 

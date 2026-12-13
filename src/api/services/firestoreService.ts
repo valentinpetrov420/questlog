@@ -27,6 +27,10 @@ type CreateNodeData = {
     order?: number;
 };
 
+function guestToAccountMigrate(nodes: Node[]): void{
+    console.log(nodes);
+}
+
 async function createNode(ownerId: string, { type = "page", parentId = null, text = "", isPublic = false, order = 0 }: CreateNodeData) {
     await __devDelay();
 
@@ -166,6 +170,7 @@ async function deleteNode(nodeId: string, ownerId: string) {
 
 const firestoreService = {
     nodes: {
+        guestToAccountMigrate,
         createNode,
 
         getNode,
