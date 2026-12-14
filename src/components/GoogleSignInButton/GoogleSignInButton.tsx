@@ -17,15 +17,21 @@ export default function GoogleSignInButton() {
 
 
     async function handleLoginClick() {
-        await loginWithGoogle();
-        const guestNodes = localStorage.getItem("guestNodes");
+        try {
+            await loginWithGoogle();
 
-        if (guestNodes) {
-            const nodes = JSON.parse(guestNodes) as Node[];
-            firestoreService.nodes.guestToAccountMigrate(nodes);
+            const guestNodes = localStorage.getItem("guestNodes");
+            if (guestNodes) {
+                const nodes = JSON.parse(guestNodes) as Node[];
+                firestoreService.nodes.guestToAccountMigrate(nodes);
+            }
+
+            localStorage.removeItem("guest-mode");
+            navigate("/");
+
+        } catch (error) {
+            console.log(error);
         }
-        localStorage.removeItem("guest-mode");
-        navigate("/");
     }
 
     return <button onClick={handleLoginClick} className={`gsi-material-button ${theme === 'darkMode' ? 'gsi-material-button-dark' : 'gsi-material-button-light'}`}>
