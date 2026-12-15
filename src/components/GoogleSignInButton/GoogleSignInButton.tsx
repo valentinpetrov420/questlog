@@ -23,9 +23,10 @@ export default function GoogleSignInButton() {
             const guestNodes = localStorage.getItem("guestNodes");
             if (guestNodes) {
                 const nodes = JSON.parse(guestNodes) as Node[];
-                firestoreService.nodes.guestToAccountMigrate(nodes);
+                await firestoreService.nodes.guestToAccountMigrate(nodes);
             }
 
+            //removeItem guestNodes when it is time for firestore persistence
             localStorage.removeItem("guest-mode");
             navigate("/");
 

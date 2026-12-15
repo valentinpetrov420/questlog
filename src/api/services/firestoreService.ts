@@ -27,8 +27,29 @@ type CreateNodeData = {
     order?: number;
 };
 
-function guestToAccountMigrate(nodes: Node[]): void{
-    console.log(nodes);
+function removeOrphans(nodes: Node[]): Node[] {
+    const childrenByParent = new Map<string, Node[]>();
+    const kept: Node[] = [];
+
+    for (const node of nodes) {
+        if (!node.parentId) {
+            kept.push(node);
+        } else {
+            const siblings = childrenByParent.get(node.parentId) ?? [];
+            siblings.push(node);
+            childrenByParent.set(node.parentId, siblings);
+        }
+    }
+    
+    for (let i = 0; i < kept.length; i++) {
+        kept.push(...(childrenByParent.get(kept[i].id) ?? []));
+    }
+
+    return kept;
+}
+
+async function guestToAccountMigrate(nodes: Node[]): Promise<void>{
+    console.log(removeOrphans(nodes));
 }
 
 async function createNode(ownerId: string, { type = "page", parentId = null, text = "", isPublic = false, order = 0 }: CreateNodeData) {
