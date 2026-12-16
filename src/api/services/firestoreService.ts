@@ -48,7 +48,8 @@ function removeOrphans(nodes: Node[]): Node[] {
     return kept;
 }
 
-async function guestToAccountMigrate(nodes: Node[]): Promise<void>{
+async function guestToAccountMigrate(userId: string, nodes: Node[]): Promise<void>{
+    console.log(userId);
     console.log(removeOrphans(nodes));
 }
 

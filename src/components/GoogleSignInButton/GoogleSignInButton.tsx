@@ -18,15 +18,15 @@ export default function GoogleSignInButton() {
 
     async function handleLoginClick() {
         try {
-            await loginWithGoogle();
+            const { user } = await loginWithGoogle();
 
             const guestNodes = localStorage.getItem("guestNodes");
             if (guestNodes) {
                 const nodes = JSON.parse(guestNodes) as Node[];
-                await firestoreService.nodes.guestToAccountMigrate(nodes);
+                await firestoreService.nodes.guestToAccountMigrate(user.uid, nodes);
             }
 
-            //removeItem guestNodes when it is time for firestore persistence
+            //localStorage.removeItem("guestNodes"); when it is time for firestore persistence
             localStorage.removeItem("guest-mode");
             navigate("/");
 
