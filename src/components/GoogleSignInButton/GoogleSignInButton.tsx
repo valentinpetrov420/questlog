@@ -23,7 +23,10 @@ export default function GoogleSignInButton() {
             const guestNodes = localStorage.getItem("guestNodes");
             if (guestNodes) {
                 const nodes = JSON.parse(guestNodes) as Node[];
-                await firestoreService.nodes.guestToAccountMigrate(user.uid, nodes);
+                const didMigrate = await firestoreService.nodes.guestToAccountMigrate(user.uid, nodes);
+                if(didMigrate){
+                    localStorage.removeItem("guestNodes"); 
+                }
             }
 
             //localStorage.removeItem("guestNodes"); when it is time for firestore persistence

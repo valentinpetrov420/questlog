@@ -1,6 +1,7 @@
 import {
     doc,
     collection,
+    writeBatch,
 
     addDoc,
     getDoc,
@@ -48,9 +49,27 @@ function removeOrphans(nodes: Node[]): Node[] {
     return kept;
 }
 
-async function guestToAccountMigrate(userId: string, nodes: Node[]): Promise<void>{
-    console.log(userId);
-    console.log(removeOrphans(nodes));
+async function guestToAccountMigrate(userId: string, nodes: Node[]): Promise<boolean>{
+    const valid = removeOrphans(nodes);
+
+    const writes = valid.map(({ id, ...data }) => ({
+        id,
+        data: { ...data, ownerId: userId, isPublic: false },
+    }));
+
+    if (!import.meta.env.DEV) {
+        return false;
+    } 
+
+    for (let i = 0; i < writes.length; i += 500) {
+        const batch = writeBatch(db);
+        for (const { id, data } of writes.slice(i, i + 500)) {
+            batch.set(doc(db, "nodes", id), data);
+        }
+        await batch.commit();
+    }
+
+    return true;
 }
 
 async function createNode(ownerId: string, { type = "page", parentId = null, text = "", isPublic = false, order = 0 }: CreateNodeData) {
