@@ -48,7 +48,6 @@ function removeOrphans(nodes: Node[]): Node[] {
 
     return kept;
 }
-
 async function guestToAccountMigrate(userId: string, nodes: Node[]): Promise<boolean>{
     const valid = removeOrphans(nodes);
 

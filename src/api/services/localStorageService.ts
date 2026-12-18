@@ -38,7 +38,6 @@ async function createNode(ownerId: string, { type = "page", parentId = null, tex
     return node.id;
 }
 
-
 async function getNode(nodeId: string): Promise<Node | null> {
     const flatNodes = await getNodes();
 
