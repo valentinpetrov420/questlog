@@ -21,7 +21,8 @@ React - TypeScript - Vite - React Router - Firebase (Auth + Firestore) - Vitest 
 ## Features
 
 - Google OAuth authentication branch with Firebase persistence.
-- Guest Mode branch with localStorage persistence. (changing nodes to public/sharing and cross-device persistence require login).
+- Guest Mode branch with localStorage persistence. (changing nodes to public/sharing and cross-device persistence require login):
+    - Logging in with Google as a guest will migrate the lists over into firebase.
 - Full CRUD for nodes (pages and tasks).
 - Flat node collection with parentId relationships, hydrated client-side.
 - Search and filtering.

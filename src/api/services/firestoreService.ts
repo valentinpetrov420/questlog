@@ -17,6 +17,7 @@ import {
 import { db } from "../firebase";
 
 import { __devDelay } from "../../dev/networkStress.ts";
+import removeOrphans from "../../util/removeOrphans/removeOrphans.ts";
 
 import { Node } from "../../types/Node.ts";
 
@@ -28,26 +29,6 @@ type CreateNodeData = {
     order?: number;
 };
 
-function removeOrphans(nodes: Node[]): Node[] {
-    const childrenByParent = new Map<string, Node[]>();
-    const kept: Node[] = [];
-
-    for (const node of nodes) {
-        if (!node.parentId) {
-            kept.push(node);
-        } else {
-            const siblings = childrenByParent.get(node.parentId) ?? [];
-            siblings.push(node);
-            childrenByParent.set(node.parentId, siblings);
-        }
-    }
-    
-    for (let i = 0; i < kept.length; i++) {
-        kept.push(...(childrenByParent.get(kept[i].id) ?? []));
-    }
-
-    return kept;
-}
 async function guestToAccountMigrate(userId: string, nodes: Node[]): Promise<boolean>{
     const valid = removeOrphans(nodes);
 
