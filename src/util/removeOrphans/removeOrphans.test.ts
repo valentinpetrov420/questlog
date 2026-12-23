@@ -114,4 +114,53 @@ describe("removeOrphans", () => {
         
         expect(removeOrphans(tree).map((n) => n.id).sort()).toEqual(["child", "grandchild", "root"]);
     });
+
+    test("all parentless nodes batch doesn't go through", () => {
+        const tree: Node[] = [
+            {
+                id: "orphan",
+                type: "todo",
+                text: "orphan",
+                parentId: "invalid",
+                ownerId: "user-1",
+                isPublic: false,
+                pinned: false,
+                archived: false,
+                completed: false,
+                order: 0,
+                createdAt: 1787842072379,
+                updatedAt: 1787842072379,
+            },
+            {
+                id: "orphan2",
+                type: "todo",
+                text: "orphan",
+                parentId: "invalid",
+                ownerId: "user-1",
+                isPublic: false,
+                pinned: false,
+                archived: false,
+                completed: false,
+                order: 0,
+                createdAt: 1787842072379,
+                updatedAt: 1787842072379,
+            },
+            {
+                id: "orphan3",
+                type: "todo",
+                text: "orphan",
+                parentId: "invalid",
+                ownerId: "user-1",
+                isPublic: false,
+                pinned: false,
+                archived: false,
+                completed: false,
+                order: 0,
+                createdAt: 1787842072379,
+                updatedAt: 1787842072379,
+            },
+        ];
+
+        expect(removeOrphans(tree)).toEqual([]);
+    });
 });
