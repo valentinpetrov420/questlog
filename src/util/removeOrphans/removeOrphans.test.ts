@@ -163,4 +163,53 @@ describe("removeOrphans", () => {
 
         expect(removeOrphans(tree)).toEqual([]);
     });
+
+    test("drops a cycle that has no root", () => {
+        const tree: Node[] = [
+            {
+                id: "x",
+                type: "todo",
+                text: "orphan",
+                parentId: "y",
+                ownerId: "user-1",
+                isPublic: false,
+                pinned: false,
+                archived: false,
+                completed: false,
+                order: 0,
+                createdAt: 1787842072379,
+                updatedAt: 1787842072379,
+            },
+            {
+                id: "y",
+                type: "todo",
+                text: "orphan",
+                parentId: "x",
+                ownerId: "user-1",
+                isPublic: false,
+                pinned: false,
+                archived: false,
+                completed: false,
+                order: 0,
+                createdAt: 1787842072379,
+                updatedAt: 1787842072379,
+            },
+            {
+                id: "root",
+                type: "page",
+                text: "Root page",
+                parentId: null,
+                ownerId: "user-1",
+                isPublic: false,
+                pinned: false,
+                archived: false,
+                completed: false,
+                order: 0,
+                createdAt: 1787842072379,
+                updatedAt: 1787842072379,
+            },
+        ]
+
+        expect(removeOrphans(tree).map((n) => n.id)).toEqual(["root"]);
+    });
 });
