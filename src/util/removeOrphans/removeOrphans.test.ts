@@ -48,7 +48,7 @@ describe("removeOrphans", () => {
                 updatedAt: 1787842072379,
             },
         ];
-        
+
         expect(removeOrphans(tree).map((n) => n.id).sort()).toEqual(["child", "grandchild", "root"]);
     });
 
@@ -111,7 +111,7 @@ describe("removeOrphans", () => {
                 updatedAt: 1787842072379,
             },
         ];
-        
+
         expect(removeOrphans(tree).map((n) => n.id).sort()).toEqual(["child", "grandchild", "root"]);
     });
 
@@ -211,5 +211,32 @@ describe("removeOrphans", () => {
         ]
 
         expect(removeOrphans(tree).map((n) => n.id)).toEqual(["root"]);
+    });
+
+    test("empty input returns empty array", () => {
+        const tree: Node[] = [];
+
+        expect(removeOrphans(tree)).toEqual([]);
+    });
+
+    test("self-parent node get dropped", () => {
+        const tree: Node[] = [
+            {
+                id: "root",
+                type: "page",
+                text: "Root page",
+                parentId: "root",
+                ownerId: "user-1",
+                isPublic: false,
+                pinned: false,
+                archived: false,
+                completed: false,
+                order: 0,
+                createdAt: 1787842072379,
+                updatedAt: 1787842072379,
+            },
+        ]
+
+        expect(removeOrphans(tree)).toEqual([]);
     });
 });
