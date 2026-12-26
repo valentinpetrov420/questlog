@@ -1,4 +1,4 @@
-import { useContext, createContext, useEffect, useState, useMemo, ReactNode } from "react";
+import { useContext, createContext, useEffect, useState, useMemo, ReactNode, useCallback } from "react";
 
 import { type Node } from '../types/Node.ts';
 
@@ -27,6 +27,8 @@ type NodesContextValue = {
 
     nodesLoading: boolean;
     setNodesLoading: React.Dispatch<React.SetStateAction<boolean>>;
+
+    refreshNodes: () => void;
 
     sortMode: string;
     setSortMode: React.Dispatch<React.SetStateAction<string>>;
@@ -83,6 +85,13 @@ export function NodesProvider({ children }: NodesProviderProps) {
     const [nodesLoading, setNodesLoading] = useState(!authReady || (!!user && loadedUserId !== user.uid));
     const isNodesLoading = !authReady || (!!user && nodesLoading);
 
+    const [refreshKey, setRefreshKey] = useState(0);
+
+    const refreshNodes = useCallback(() => {
+        setNodesLoading(false);
+        setRefreshKey(prev => prev + 1);
+    }, [])
+
     useEffect(() => {
         if (!authReady || !user) return;
 
@@ -103,7 +112,7 @@ export function NodesProvider({ children }: NodesProviderProps) {
         return () => {
             cancelled = true;
         };
-    }, [user, authReady, nodeService]);
+    }, [user, authReady, nodeService, refreshKey]);
 
     async function handleCreateNode(text: string, visibility: boolean) {
         if (!user) {
@@ -573,6 +582,7 @@ export function NodesProvider({ children }: NodesProviderProps) {
                 nodes, flatNodes, setFlatNodes,
 
                 nodesLoading: isNodesLoading, setNodesLoading,
+                refreshNodes,
 
                 sortMode, setSortMode,
 

@@ -5,6 +5,7 @@ import { Node } from '../../types/Node.js';
 
 import { useAuth } from '../../contexts/AuthContext.js';
 import { useTheme } from '../../contexts/ThemeContext.js';
+import { useNodes } from '../../contexts/NodesContext.js';
 
 import firestoreService from '../../api/services/firestoreService.js';
 
@@ -14,6 +15,8 @@ export default function GoogleSignInButton() {
 
     const { loginWithGoogle } = useAuth();
     const { theme } = useTheme();
+
+    const { refreshNodes } = useNodes();
 
 
     async function handleLoginClick() {
@@ -31,6 +34,8 @@ export default function GoogleSignInButton() {
 
             //localStorage.removeItem("guestNodes"); when it is time for firestore persistence
             localStorage.removeItem("guest-mode");
+
+            refreshNodes();
             navigate("/");
 
         } catch (error) {
